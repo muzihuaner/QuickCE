@@ -1,0 +1,10 @@
+{
+  "server_url": "http://127.0.0.1:8080",
+  "name": "quickce-agent-01",
+  "labels": {
+    "region": "local",
+    "env": "dev"
+  },
+  "heartbeat_ms": 15000,
+  "http_timeout_ms": 30000
+}

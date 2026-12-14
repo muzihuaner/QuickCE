@@ -1,0 +1,27 @@
+[Unit]
+Description=QuickCE Agent (distributed probing node)
+Documentation=https://github.com/quickce/quickce
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=quickce
+Group=quickce
+ExecStart=/usr/local/bin/quickce-agent -config /etc/quickce/agent.json
+Restart=on-failure
+RestartSec=3
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

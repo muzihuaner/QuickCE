@@ -1,0 +1,11 @@
+{
+  "server_url": "http://server:8080",
+  "name": "docker-agent-01",
+  "labels": {
+    "region": "docker",
+    "env": "prod",
+    "type": "remote"
+  },
+  "heartbeat_ms": 15000,
+  "http_timeout_ms": 30000
+}

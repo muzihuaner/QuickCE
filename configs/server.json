@@ -1,0 +1,7 @@
+{
+  "listen_addr": ":8080",
+  "agent_timeout_ms": 60000,
+  "max_tasks": 10000,
+  "local_probe": true,
+  "enable_tls": false
+}

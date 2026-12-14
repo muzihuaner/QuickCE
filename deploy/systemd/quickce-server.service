@@ -1,0 +1,28 @@
+[Unit]
+Description=QuickCE Server (network probing center)
+Documentation=https://github.com/quickce/quickce
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=quickce
+Group=quickce
+ExecStart=/usr/local/bin/quickce-server -config /etc/quickce/server.json
+Restart=on-failure
+RestartSec=3
+# 允许非 root 进程创建 ICMP 原始套接字
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

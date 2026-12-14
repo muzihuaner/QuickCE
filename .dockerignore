@@ -1,0 +1,14 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+bin/
+dist/
+tmp/
+*.tar.gz
+*.log
+.DS_Store
+.idea/
+.vscode/
+examples/
