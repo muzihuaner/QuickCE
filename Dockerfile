@@ -42,7 +42,8 @@ COPY --from=builder /out/quickce-agent /usr/local/bin/quickce-agent
 
 # 非 root 运行；文件能力让普通用户也能创建 ICMP 原始套接字。
 # 容器需保留 NET_RAW 能力（Docker 默认包含；K8s restricted 策略需显式添加）。
-RUN setcap cap_net_raw+ep /usr/local/bin/quickce-server /usr/local/bin/quickce-agent \
+RUN setcap cap_net_raw+ep /usr/local/bin/quickce-server \
+ && setcap cap_net_raw+ep /usr/local/bin/quickce-agent \
  && apk del .setcap
 
 USER quickce
